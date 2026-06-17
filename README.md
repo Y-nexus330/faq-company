@@ -1,4 +1,4 @@
-# Company-FAQ • Mini AI Portfolio
+# Company-FAQ • Juberu AI Portfolio
 
 ![Python](https://img.shields.io/badge/Python-3.11+-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
@@ -13,8 +13,8 @@ A collection of bite-sized projects that together showcase a full AI-Engineer sk
 
 ## Project map
 
-| Module | Folder | What it proves |
-| ------ | ------ | -------------- |
+| Module                       | Folder                                                        | What it proves                                       |
+| ---------------------------- | ------------------------------------------------------------- | ---------------------------------------------------- |
 | **M1 – RAG FAQ Bot**         | [`modules/m1-rag-faq`](./modules/m1-rag-faq/)                 | Embeddings, retrieval, LangChain basics              |
 | **M2 – LLM API Gateway**     | [`modules/m2-api-gateway`](./modules/m2-api-gateway/)         | FastAPI ↔ OpenAI / Vertex, production patterns       |
 | **M3 – Auto-Reporter Agent** | [`modules/m3-auto-reporter`](./modules/m3-auto-reporter/)     | LangChain Agent, BigQuery, Slack integration         |
@@ -24,7 +24,7 @@ A collection of bite-sized projects that together showcase a full AI-Engineer sk
 | **M7 – Vector-DB Swap**      | [`modules/m7-vector-swap`](./modules/m7-vector-swap/)         | Pinecone ↔ Chroma hot-swap                           |
 | **M8 – CrewAI Agents**       | [`modules/m8-crew-agents`](./modules/m8-crew-agents/)         | Multi-agent orchestration, memory, feedback loops    |
 
-*(Each folder contains its own README with 30-sec run instructions & screenshots.)*
+_(Each folder contains its own README with 30-sec run instructions & screenshots.)_
 
 ---
 
@@ -70,26 +70,26 @@ graph TD
     B --> C{Provider Selection}
     C -->|OpenAI| D[OpenAI GPT]
     C -->|Vertex| E[Vertex AI Gemini]
-    
+
     B --> F[M8 CrewAI Agents]
     F --> G[Data Analyst Agent]
     F --> H[Report Generator Agent]
     F --> I[Root Cause Analyzer]
-    
+
     J[M1 RAG System] --> K[Vector Storage]
     K --> L[M7 Vector Swap]
     L --> M[Pinecone]
     L --> N[Chroma]
     L --> O[FAISS]
-    
+
     P[M3 Auto-Reporter] --> Q[BigQuery]
     P --> R[Slack Integration]
-    
+
     S[M5 SQL ETL] --> T[Data Warehouse]
     U[M6 Vertex Notebook] --> V[Gemini Flash]
-    
+
     W[M4 n8n Workflow] --> X[Low-Code Orchestration]
-    
+
     style F fill:#e1f5fe
     style B fill:#fff3e0
     style J fill:#f3e5f5
@@ -114,7 +114,7 @@ sequenceDiagram
     participant V as Vector Store
     participant L as LLM Provider
     participant S as Slack
-    
+
     U->>G: Query Request
     G->>A: Route to Agent
     A->>V: Retrieve Context
@@ -123,7 +123,7 @@ sequenceDiagram
     L->>A: AI Response
     A->>G: Enhanced Response
     G->>U: Final Response
-    
+
     Note over A,S: Async reporting
     A->>S: Send Report
 ```
@@ -133,17 +133,17 @@ sequenceDiagram
 ```mermaid
 graph LR
     A[CrewOrchestrator] --> B[Data Analyst Agent]
-    A --> C[Report Generator Agent]  
+    A --> C[Report Generator Agent]
     A --> D[Root Cause Analyzer]
-    
+
     B --> E[Memory System]
     C --> E
     D --> E
-    
+
     E --> F[Persistent Storage]
     E --> G[Context Awareness]
     E --> H[Feedback Loops]
-    
+
     style A fill:#ffecb3
     style E fill:#c8e6c9
 ```
@@ -152,16 +152,16 @@ graph LR
 
 ## Module walk-through
 
-| # | Highlight |
-| - | -------- |
-| **M1** | LangChain 0.2, `ConversationalRetrievalChain`, Chroma → Pinecone vector stores |
+| #      | Highlight                                                                                  |
+| ------ | ------------------------------------------------------------------------------------------ |
+| **M1** | LangChain 0.2, `ConversationalRetrievalChain`, Chroma → Pinecone vector stores             |
 | **M2** | Production-grade REST gateway (FastAPI) with pluggable LLM back-ends + streaming responses |
-| **M3** | Autonomous agent that queries BigQuery and posts rich Slack reports on schedule |
-| **M4** | Pure n8n flow file demonstrating low-code webhook → transformation → notification |
-| **M5** | Advanced SQL (window, CTE) + cron-ready ETL scripts |
-| **M6** | Vertex AI Workbench notebook running Gemini Flash for rapid prototyping |
-| **M7** | `pinecone_demo.py` – swap-able vector-DB layer (Pinecone v3/v2 → FAISS → Chroma) |
-| **M8** | Multi-agent orchestration with memory, feedback loops, and context awareness |
+| **M3** | Autonomous agent that queries BigQuery and posts rich Slack reports on schedule            |
+| **M4** | Pure n8n flow file demonstrating low-code webhook → transformation → notification          |
+| **M5** | Advanced SQL (window, CTE) + cron-ready ETL scripts                                        |
+| **M6** | Vertex AI Workbench notebook running Gemini Flash for rapid prototyping                    |
+| **M7** | `pinecone_demo.py` – swap-able vector-DB layer (Pinecone v3/v2 → FAISS → Chroma)           |
+| **M8** | Multi-agent orchestration with memory, feedback loops, and context awareness               |
 
 ---
 
@@ -183,12 +183,14 @@ gcloud run services update company-faq-api --region=us-central1 \
 ```
 
 **What gets deployed:**
+
 - **Production-ready FastAPI server** (Module M2) with OpenAI + Vertex AI support
 - **Auto-scaling** from 0 to 10 instances based on traffic
 - **Built-in monitoring** and logging via Cloud Run
 - **Public HTTPS endpoint** with automatic SSL
 
 **Example usage:**
+
 ```bash
 # Test the deployed API
 curl -X POST https://company-faq-api-xxx.a.run.app/chat \
@@ -197,6 +199,7 @@ curl -X POST https://company-faq-api-xxx.a.run.app/chat \
 ```
 
 **Requirements:**
+
 - [Google Cloud SDK](https://cloud.google.com/sdk/docs/install) installed
 - Active GCP project with billing enabled
 - Docker (automatically handled by Cloud Build)
@@ -205,25 +208,25 @@ curl -X POST https://company-faq-api-xxx.a.run.app/chat \
 
 ## Environment variables
 
-| Var | Purpose | Example |
-| --- | ------- | ------- |
-| `OPENAI_API_KEY` | Required for embeddings / chat | `sk-…` |
-| `PINECONE_API_KEY` | Use managed Pinecone (v3 or v2) | `pc-…` |
-| `PINECONE_REGION` | v3 region (default `us-east-1`) | `us-east-1` |
-| `PINECONE_CLOUD` | v3 cloud provider (`aws`/`gcp`) | `aws` |
-| `PINECONE_ENV` / `PINECONE_ENVIRONMENT` | v2 environment ID | `gcp-starter` |
-| `CHROMA_TELEMETRY_ENABLED` | Disable Chroma telemetry | `false` |
+| Var                                     | Purpose                         | Example       |
+| --------------------------------------- | ------------------------------- | ------------- |
+| `OPENAI_API_KEY`                        | Required for embeddings / chat  | `sk-…`        |
+| `PINECONE_API_KEY`                      | Use managed Pinecone (v3 or v2) | `pc-…`        |
+| `PINECONE_REGION`                       | v3 region (default `us-east-1`) | `us-east-1`   |
+| `PINECONE_CLOUD`                        | v3 cloud provider (`aws`/`gcp`) | `aws`         |
+| `PINECONE_ENV` / `PINECONE_ENVIRONMENT` | v2 environment ID               | `gcp-starter` |
+| `CHROMA_TELEMETRY_ENABLED`              | Disable Chroma telemetry        | `false`       |
 
 ---
 
 ## Tech stack
 
-* Python 3.11
-* LangChain 0.2 + `langchain_openai`
-* Vector DBs: **Pinecone**, **FAISS**, **Chroma**
-* FastAPI, BigQuery, Slack SDK
-* n8n (low-code), SQL (BigQuery dialect)
-* GCP Vertex AI + Gemini 2.5 Flash
+- Python 3.11
+- LangChain 0.2 + `langchain_openai`
+- Vector DBs: **Pinecone**, **FAISS**, **Chroma**
+- FastAPI, BigQuery, Slack SDK
+- n8n (low-code), SQL (BigQuery dialect)
+- GCP Vertex AI + Gemini 2.5 Flash
 
 See each folder for 30-sec run instructions & screenshots.
 
@@ -235,21 +238,21 @@ This project directly demonstrates the key requirements from the [Patrianna AI E
 
 ### ✅ **Perfect Technical Match**
 
-| **Requirement** | **Implementation** | **Module** |
-|----------------|------------------|------------|
-| **LLM Pipelines (Vertex AI, OpenAI)** | Multi-provider API Gateway | M2, M6 |
-| **RAG & Embedding Solutions** | Complete RAG system with vector stores | M1, M7 |
-| **Agent Orchestration (CrewAI/LangChain)** | Multi-agent system with memory | M8 |
-| **Automated Report Generation** | Intelligent reporting with feedback | M3, M8 |
-| **Root Cause Analysis** | Specialized analysis agent | M8 |
-| **Interactive User Agents** | Context-aware conversational agents | M8 |
-| **API Integrations** | Production FastAPI with monitoring | M2 |
-| **Data Models for AI** | Optimized data structures | M1, M3, M5 |
-| **n8n/Python Workflows** | Low-code + Python automation | M4, All |
-| **SQL for AI-Data Operations** | ETL pipelines and analytics | M5, M3 |
-| **Vector Databases** | Pinecone, Chroma, FAISS | M7, M1 |
-| **Feedback Mechanisms** | Memory systems and learning loops | M8, M3 |
-| **Context-Aware Systems** | Persistent memory and insights | M8 |
+| **Requirement**                            | **Implementation**                     | **Module** |
+| ------------------------------------------ | -------------------------------------- | ---------- |
+| **LLM Pipelines (Vertex AI, OpenAI)**      | Multi-provider API Gateway             | M2, M6     |
+| **RAG & Embedding Solutions**              | Complete RAG system with vector stores | M1, M7     |
+| **Agent Orchestration (CrewAI/LangChain)** | Multi-agent system with memory         | M8         |
+| **Automated Report Generation**            | Intelligent reporting with feedback    | M3, M8     |
+| **Root Cause Analysis**                    | Specialized analysis agent             | M8         |
+| **Interactive User Agents**                | Context-aware conversational agents    | M8         |
+| **API Integrations**                       | Production FastAPI with monitoring     | M2         |
+| **Data Models for AI**                     | Optimized data structures              | M1, M3, M5 |
+| **n8n/Python Workflows**                   | Low-code + Python automation           | M4, All    |
+| **SQL for AI-Data Operations**             | ETL pipelines and analytics            | M5, M3     |
+| **Vector Databases**                       | Pinecone, Chroma, FAISS                | M7, M1     |
+| **Feedback Mechanisms**                    | Memory systems and learning loops      | M8, M3     |
+| **Context-Aware Systems**                  | Persistent memory and insights         | M8         |
 
 ### 🏗️ **Architecture Excellence**
 
@@ -286,4 +289,4 @@ This project directly demonstrates the key requirements from the [Patrianna AI E
 5. **Best Practices**: Error handling, logging, documentation
 6. **Innovation**: Cutting-edge AI agent technologies
 
-*This project represents a complete AI engineering portfolio showcasing all skills required for the Patrianna AI Engineer role.*
+_This project represents a complete AI engineering portfolio showcasing all skills required for the Patrianna AI Engineer role._
